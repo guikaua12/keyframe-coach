@@ -1,6 +1,6 @@
 # Keyframe Coach
 
-**A Blender game animation skill for Claude Code, Codex and ChatGPT.**
+**A Blender game animation skill for Antigravity CLI, Claude Code, Codex and ChatGPT.**
 
 Keyframe Coach applies the 12 principles of animation to games. It plans timing, blocks key poses, polishes motion, audits the animation, checks rendered views and exports to your engine. It handles bipeds, quadrupeds, insects and spiders.
 
@@ -61,11 +61,27 @@ Two tests on Claude Opus 5.5 with v0.1.0 of the skill, each run once with and on
 
 ## Requirements
 
-- Use Codex, ChatGPT with [Skills enabled](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), or [Claude Code](https://claude.com/claude-code).
+- Use [Antigravity CLI](https://antigravity.google/docs/skills/) (`agy`), Codex, ChatGPT with [Skills enabled](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), or [Claude Code](https://claude.com/claude-code).
 - Running animations and audits requires [Blender](https://www.blender.org/) 4.2 or newer (tested on 5.2). For headless work, put `blender` on your `PATH` or give the assistant the executable path.
 - For live editing, follow the optional [MCP for Blender setup](#live-blender-optional).
 
 ## Install
+
+### Antigravity CLI (agy)
+
+From the root of a checkout containing `.antigravity-plugin/plugin.json`, run the following commands. The [native plugin manifest](https://antigravity.google/docs/build-plugins/) loads the same skill, references and audit script as the other clients.
+
+```bash
+agy plugin validate . --strict
+agy plugin install .
+agy plugin list --json
+```
+
+Check that `keyframe-coach` is enabled and listed under `skills`. Start `agy` in your Blender project, or run `/skills reload` in an existing session. Try this prompt.
+
+```text
+/keyframe-coach Plan a stylized in-place walk loop for my Blender rig for Godot.
+```
 
 ### Codex
 
@@ -108,6 +124,7 @@ Install the [official connector](https://pypi.org/project/mcp-for-blender/) with
 
 Register the server with your local client and restart the client.
 
+- Antigravity CLI users can check `agy mcp list` first. If the server is missing, run `agy mcp add blender uvx mcp-for-blender`. If it is disabled, run `agy mcp enable blender`.
 - Codex CLI uses `codex mcp add blender -- uvx mcp-for-blender`.
 - Claude Code uses `claude mcp add blender uvx mcp-for-blender`.
 
@@ -172,6 +189,8 @@ Self-test: `blender -b --factory-startup --python-exit-code 1 --python tests/tes
 
 ```text
 keyframe-coach/
+├── .antigravity-plugin/
+│   └── plugin.json       # Antigravity CLI manifest
 ├── .claude-plugin/
 │   ├── plugin.json       # Plugin manifest
 │   └── marketplace.json  # Lets this repo install itself as a marketplace
